@@ -16,7 +16,7 @@ pub enum ElectrumError {
     Auditor(#[from] super::AuditorError),
 
     #[error("Bitcoin address parsing error")]
-    Address(#[from] bdk::bitcoin::address::Error),
+    Address(#[from] bdk::bitcoin::address::ParseError),
 
     #[error("CSV parsing error")]
     Csv(#[from] csv::Error),

@@ -36,7 +36,7 @@ enum Error {
     Checkpoint(#[from] taxcount::errors::CheckpointError),
 
     #[error("Bitcoin network parsing error")]
-    BitcoinNetwork(#[from] taxcount::bdk::bitcoin::network::constants::ParseNetworkError),
+    BitcoinNetwork(#[from] taxcount::bdk::bitcoin::network::ParseNetworkError),
 }
 
 /// Bootstrap taxcount by creating a new checkpoint file.

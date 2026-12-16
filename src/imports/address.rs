@@ -1,5 +1,5 @@
 use crate::env::ENV;
-use bdk::bitcoin::bip32::{ChildNumber, ExtendedPubKey};
+use bdk::bitcoin::bip32::{ChildNumber, Xpub as ExtendedPubKey};
 use bdk::bitcoin::{base58, secp256k1, Network, Script, ScriptBuf};
 use bdk::template::{Bip44Public, Bip49Public, Bip84Public, Bip86Public, DescriptorTemplate as _};
 use bdk::KeychainKind;
@@ -143,7 +143,7 @@ impl Xpub {
         }
 
         let inner = ExtendedPubKey {
-            network,
+            network: network.into(),
             depth: data[4],
             parent_fingerprint: data[5..9].try_into().unwrap(),
             child_number: u32::from_be_bytes(data[9..13].try_into().unwrap()).into(),
@@ -168,9 +168,9 @@ impl TryFrom<&Script> for AddressDerivation {
             Ok(Self::Bip44)
         } else if script_pubkey.is_p2sh() {
             Ok(Self::Bip49)
-        } else if script_pubkey.is_v0_p2wpkh() {
+        } else if script_pubkey.is_p2wpkh() {
             Ok(Self::Bip84)
-        } else if script_pubkey.is_v1_p2tr() {
+        } else if script_pubkey.is_p2tr() {
             Ok(Self::Bip86)
         } else {
             Err(())
