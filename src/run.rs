@@ -73,7 +73,7 @@ pub enum Error {
     Address(PathBuf, #[source] csv::Error),
 
     #[error("Electrum network parsing error")]
-    ElectrumNetwork(#[from] bdk::bitcoin::network::constants::ParseNetworkError),
+    ElectrumNetwork(#[from] bdk::bitcoin::network::ParseNetworkError),
 
     #[error("Esplora client error")]
     EsploraClient(#[from] EsploraClientError),

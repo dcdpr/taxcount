@@ -42,10 +42,10 @@ pub enum TxoError {
     Time(#[from] chrono::ParseError),
 
     #[error("txid parsing error")]
-    TxId(#[from] bdk::bitcoin::hashes::hex::Error),
+    TxId(#[from] bdk::bitcoin::hashes::hex::HexToArrayError),
 
     #[error("Bitcoin address parsing error")]
-    Address(#[from] bdk::bitcoin::address::Error),
+    Address(#[from] bdk::bitcoin::address::ParseError),
 
     #[error("tx_index parsing error")]
     TxIndex(#[from] std::num::ParseIntError),
@@ -72,7 +72,7 @@ pub enum AuditorError {
     Address(#[from] crate::imports::address::AddressError),
 
     #[error("Unable to parse address")]
-    AddressParse(#[from] bdk::bitcoin::address::Error),
+    AddressParse(#[from] bdk::bitcoin::address::ParseError),
 }
 
 /// A container for wallet CSV rows. Allows transactions from multiple sources to be combined in a

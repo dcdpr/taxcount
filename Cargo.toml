@@ -10,16 +10,16 @@ rust-version = "1.93.0"
 
 [dependencies]
 base64 = "0.22"
-bdk = { version = "0.29", default-features = false, features = ["std"] }
+bdk = { package = "bdk_wallet", version = "3.2", default-features = false, features = ["std"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
 csv = "1"
 directories = "6"
-esploda = { version = "0.2", path = "crates/esploda", features = ["bitcoind"] }
+esploda = { version = "0.3", path = "crates/esploda", features = ["bitcoind"] }
 error-iter = "0.4"
 fett = { version = "0.1", path = "crates/fett" }
 gitver = { version = "0.1", path = "crates/gitver" }
 is-terminal = "0.4"
-miniscript = "10"
+miniscript = "12"
 onlyargs = "0.2"
 onlyargs_derive = "0.2"
 parking_lot = "0.12"
